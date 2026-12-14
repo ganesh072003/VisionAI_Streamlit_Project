@@ -49,12 +49,25 @@ streamlit run app.py
 
 Streamlit will open a local browser tab, usually at http://localhost:8501.
 
-## 4. Camera permission
+## 4. Deploy on Streamlit Community Cloud
+1. Push this repository to GitHub and sign in at https://share.streamlit.io.
+2. Select this repository, the `main` branch, and the main file path:
+   `VisionAI_Streamlit_Project/VisionAI_Streamlit_Project/app.py`
+3. In the app's **Advanced settings → Secrets**, add:
+
+   ```toml
+   GROQ_API_KEY = "your-groq-api-key"
+   ```
+
+   You can optionally set `GROQ_MODEL` there too. Do not commit secrets to GitHub.
+   The app reads Streamlit Cloud secrets as well as a local `.env` file.
+
+## 5. Camera permission
 - On a laptop, allow camera access in your browser when prompted.
 - On a phone, open the app using a supported mobile browser and allow camera access.
 - Camera access generally requires localhost or HTTPS. It may not work from an insecure remote HTTP URL.
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 **API key missing:** Confirm the file is named `.env` (not `.env.txt`), is beside `app.py`, and contains `GROQ_API_KEY`.
 
 **Quota / rate-limit error:** Check your Groq account limits and model availability.
@@ -65,7 +78,7 @@ Streamlit will open a local browser tab, usually at http://localhost:8501.
 
 **Package errors:** Use Python 3.10+ and reinstall with `pip install -r requirements.txt`.
 
-## 6. Project structure
+## 7. Project structure
 ```text
 VisionAI_Streamlit_Project/
 ├── app.py

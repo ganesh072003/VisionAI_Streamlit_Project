@@ -3,6 +3,7 @@ import io
 import base64
 from pathlib import Path
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 from PIL import Image
 from dotenv import load_dotenv
 from groq import Groq
@@ -18,6 +19,11 @@ st.set_page_config(
 
 def get_client():
     key = os.getenv("GROQ_API_KEY", "").strip()
+    if not key:
+        try:
+            key = st.secrets.get("GROQ_API_KEY", "").strip()
+        except StreamlitSecretNotFoundError:
+            pass
     if not key:
         return None
     return Groq(api_key=key)
